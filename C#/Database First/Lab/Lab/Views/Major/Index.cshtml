@@ -1,0 +1,40 @@
+﻿@* @model Major[] *@  @* // jekono ekta hoilei hbe. *@
+
+@model List<Major>
+
+
+<table class="table table-border">
+    <tr>
+        <th>ID</th>
+        <th>Name</th>
+        <th>Total Credits</th>
+        <th>Total Tuition Fee</th>
+        <th>Per Credit Fee</th>
+        <th>DepartmentID</th>
+        <th>Department Title</th>
+    </tr>
+    @foreach (var major in Model)
+    {
+        // controller side eo kora hoyeche.
+        @* if ((major.TotalTuitionFee / major.TotalCredit) > 5500 && major.TotalCredit > 125) // to show the course which has credit fee of less then 5500 and total credit is greater then 125.
+        {
+            <tr>@major.Id</tr>
+            <tr>@major.Title</tr>
+            <tr>@major.TotalCredit</tr>
+            <tr>@major.TotalTuitionFee</tr>
+            <tr>@(major.TotalTuitionFee / major.TotalCredit)</tr>
+
+        } *@
+
+        <tr>@major.Id</tr>
+        <tr>@major.Title</tr>
+        <tr>@major.TotalCredit</tr>
+        <tr>@major.TotalTuitionFee</tr>
+        @* <tr>@(major.TotalTuitionFee / major.TotalCredit)</tr> *@ // per credit fee er jonno alda property bananor por
+        <tr>@(major.PerCreditFee)</tr> // per credit fee er jonno alda property bananor por
+        <tr>@major.DepartmentId</tr>
+        <tr>@major.Department.Title</tr>
+
+        
+    }
+</table>

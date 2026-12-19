@@ -1,0 +1,49 @@
+﻿@{
+	Layout = "_Layout2";
+	ViewData["Tite"] = "View Example";
+	int start = Int32.Parse(ViewBag.start.ToString());
+	int end = Int32.Parse(ViewBag.end.ToString());
+}
+
+<p> Paragraph 1</p>
+<p> @Model</p>
+<div>Div 1 </div>
+
+<ul>
+    @for(int i = start; i<end; i++){
+		if(i%2 == 0)
+		{
+			<li> Even Item @i </li>
+		}
+		else
+		{
+			<li>Odd Item @i </li>
+		}
+
+	}
+</ul>
+
+<ol>
+	@for (int i = start; i < end; i++)
+	{
+		if (i % 2 != 0)
+		{
+			<li> Even Item @i </li>
+		}
+
+	}
+</ol>
+
+<table class="table table-striped-columns">
+	@for(int i = start; i <= end; i++)
+	{
+		<tr> 
+			<td> Row @i </td>
+		</tr>
+	}
+</table>
+
+@section Submenu
+{
+	<a href="#" class="btn btn-close-white">Test</a>
+}

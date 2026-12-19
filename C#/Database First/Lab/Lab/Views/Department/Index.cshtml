@@ -1,0 +1,53 @@
+﻿@model List<Department>  // normally error diye. _ViewImports e giye "@using Lab.Data.Entities" add korle solve hbe tate shb folder e database er value gulo ashbe.
+
+
+@if(TempData["Error"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["Error"].ToString()
+    </div>
+}
+
+@if (TempData["Success"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Success"].ToString()
+    </div>
+}
+
+
+<div class="row">
+
+    <div class="col-md-10">
+        <h4>Department List</h4>
+    </div>
+    <div class="col-md-2">
+        <a class="btn btn-primary" asp-controller="Department" asp-action="Create">Create</a>
+    </div>
+
+</div>
+
+<table class="table table-border">
+    <tr>
+        <th>Ref</th>
+        <th>Name</th>
+        <th>Majors</th>
+        <th>Action</th>
+    </tr>
+    @foreach(var dept in Model)
+    {
+        <tr>@dept.Id</tr>
+        <tr>@dept.Title</tr>
+        <tr>
+            @foreach(var major in dept.Majors)
+            {
+                <span>@major.Title</span>
+            }
+        </tr>
+
+        <tr>
+            <a class="btn btn-info" asp-controller="Department" asp-action="Edit" asp-route-did="@dept.Id">Edit</a>
+            <a class="btn btn-danger" asp-controller="Department" asp-action="Delete" asp-route-did="@dept.Id">Delete</a>
+        </tr>
+    }
+</table>

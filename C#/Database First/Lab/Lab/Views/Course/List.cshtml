@@ -1,0 +1,41 @@
+﻿<h2> @ViewBag.Title </h2>
+<p> @ViewData["Desc"]</p>
+
+@* <ul>
+    <li>
+        <a href="/course/details?id=1"> Course 1 </a>
+    </li>
+    <li>
+        <a href="/course/details/2"> Course 2 </a>
+        <!--controller e parameter jodi id na thake tahole possible na cz promagam.cs e save ase-->
+    </li>
+    <li>
+        <a href="/course/details/3"> Course 3 </a>
+    </li>
+    <li>
+        <a href="/course/details?id=4"> Course 4 </a>
+    </li>
+</ul> *@
+
+
+@* <ul>
+    <li>
+        <a asp-controller="Course" asp-action="details" asp-route-cid="1"> Course 1 </a>
+    </li>
+    <li>
+        <a asp-controller="Course" asp-action="details" asp-route-cid="2"> Course 2 </a>
+    </li>
+    <li>
+        <a asp-controller="Course" asp-action="details" asp-route-cid="3"> Course 3 </a>
+    </li>
+    <li>
+        <a asp-controller="Course" asp-action="details" asp-route-cid="4"> Course 4 </a>
+    </li>
+</ul> *@
+
+@for(int i=1; i<4; i++)
+{
+    <li>
+        <a asp-controller="Course" asp-action="details" asp-route-cid="@i"> Course @i </a>
+    </li>
+}

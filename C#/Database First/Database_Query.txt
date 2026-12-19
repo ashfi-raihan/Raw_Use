@@ -1,0 +1,3 @@
+Inner join
+
+select * from Major inner join Department on Major.DepartmentID = Department.ID

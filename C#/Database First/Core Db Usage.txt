@@ -1,0 +1,25 @@
+Library:
+Microsoft.EntityFrameworkCore.SqlServer 
+Microsoft.EntityFrameworkCore.Design 
+Microsoft.EntityFrameworkCore.Tools 
+Microsoft.EntityFrameworkCore 
+
+Db Path:
+"ConnectionStrings": {
+  "Fall2627DbContext": "Data Source=DESKTOP-LL8CB40\SQLEXPRESS;Initial Catalog=Fall2627Db;TrustServerCertificate=True;Integrated Security=True;"
+} 
+
+
+Command:
+
+1. dotnet tool install --global dotnet-ef 
+
+2. Scaffold-DbContext "Name=Fall2627DbContext" Microsoft.EntityFrameworkCore.SqlServer -ContextDir Data -OutputDir Data/Entities
+
+for second time,
+Scaffold-DbContext "Name=Fall2627DbContext" Microsoft.EntityFrameworkCore.SqlServer -ContextDir Data -OutputDir Data/Entities -Force
+
+
+#Code first:
+add-migration InitCreate // "InitCreate" version eta 
+update-database // eta dilei database e update hbe.

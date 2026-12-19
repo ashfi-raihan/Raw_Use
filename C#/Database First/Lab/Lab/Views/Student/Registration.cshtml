@@ -1,0 +1,94 @@
+﻿@model StudentModel 
+@{
+	ViewData["Title"] = "Registration Page";
+}
+
+
+@* <div class="row">
+	<div class="col-3"></div>
+	<div class="col-6">
+
+		<h1>Registration</h1>
+		<form method="post">
+			<div class="mb-3">
+				<label class="form-label"> Name: </label>
+				<input class="form-control" type="text" name="fullname" value="@Model.FullName">
+			</div>
+
+			<div class="mb-3">
+				<label class="form-label"> Age: </label>
+				<input class="form-control" type="number" name="age" value="@Model.Age">
+			</div>
+			<button class="btn btn-info" type="submit"> Submit </button>
+		</form>
+	</div>
+	<div class="col-3"></div>
+</div> *@
+
+@* <div class="row">
+	<div class="col-3"></div>
+	<div class="col-6">
+
+		<h1>Registration</h1>
+		<form method="post">
+			<div class="mb-3">
+				<label class="form-label" asp-for="FullName"></label>
+				<input class="form-control" asp-for="FullName">
+			</div>
+
+			<div class="mb-3">
+				<label class="form-label" asp-for="Age"></label>
+				<input class="form-control" asp-for="Age">
+			</div>
+			<button class="btn btn-info" type="submit"> Submit </button>
+		</form>
+	</div>
+	<div class="col-3"></div>
+</div>  *@
+
+<div class="row">
+	<div class="col-3"></div>
+	<div class="col-6">
+
+		<h1>Registration</h1>
+		@* <div class="text-danger" asp-validation-summary="All"></div> *@  @* // "All" hole jeigulo specific property based tader o dekhabe jara prooperty based na tader o dekhabe *@
+		<div class="text-danger" asp-validation-summary="ModelOnly"></div>  @* // "All" hole jeigulo specific property based tader dekhabe na jara prooperty based na tader dekhabe *@
+		<form method="post">
+			<div class="mb-3">
+				<label class="form-label" asp-for="FullName"></label>
+				<input class="form-control" asp-for="FullName">
+				<span class="text-danger" asp-validation-for="FullName"></span>
+			</div>
+
+			<div class="mb-3">
+				@Html.LabelFor(m => m.Age);
+				@Html.TextBoxFor(m => m.Age);
+				<span class="text-danger">
+					@Html.ValidationMessageFor(m=>m.Age);
+				</span>
+			</div>
+
+			<div class="mb-3">
+				<label class="form-label" asp-for="Gender"></label>
+				<select class="form-select" asp-for="Gender" asp-items="ViewBag.GenderList">
+					<option selected="selected" disabled="disabled">Please Select A gender</option>
+				</select>
+				<span class="text-danger" asp-validation-for="Gender"></span>
+			</div>
+
+			<div class="mb-3">
+				<label class="form-label" asp-for="DateOfBirth"></label>
+				<input class="form-control" type="date" asp-for="DateOfBirth">
+				<span class="text-danger" asp-validation-for="DateOfBirth"></span>
+			</div>
+			<button class="btn btn-info" type="submit"> Submit </button>
+		</form>
+	</div>
+	<div class="col-3"></div>
+</div>
+
+
+@section Scripts {  @* Partial view. main layout e nai cz shb page e lage na and add korle vari hoye jabe. section ta layout e call kora ache just. *@
+						@* eta add koray server side e validation hbe. client or controller e validation dhora porbe na. custom attribute client side ei hbe. *@
+	@Html.Partial("_ValidationScriptsPartial");
+}
